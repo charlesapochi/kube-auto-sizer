@@ -1,0 +1,8 @@
+# Local TLS credentials
+certs/
+
+# OS generated files
+.DS_Store
+
+# Development test binaries & configurations
+test-pod.yaml

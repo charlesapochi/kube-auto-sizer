@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kube-auto-sizer
+  namespace: kube-system
+  labels:
+    app: kube-auto-sizer
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: kube-auto-sizer
+  template:
+    metadata:
+      labels:
+        app: kube-auto-sizer
+    spec:
+      serviceAccountName: kube-auto-sizer-sa
+      containers:
+        - name: webhook
+          image: docker.io/charlesapochi/kube-auto-sizer:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8443
+          volumeMounts:
+            - name: webhook-certs
+              mountPath: /etc/webhook/certs
+              readOnly: true
+          resources:
+            limits:
+              cpu: "500m"
+              memory: "256Mi"
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+      volumes:
+        - name: webhook-certs
+          secret:
+            secretName: kube-auto-sizer-certs
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kube-auto-sizer-svc
+  namespace: kube-system
+spec:
+  ports:
+    - port: 443
+      targetPort: 8443
+  selector:
+    app: kube-auto-sizer
