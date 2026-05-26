@@ -67,7 +67,7 @@ func mutatePod(pod *corev1.Pod) *admissionv1.AdmissionResponse {
 		return &admissionv1.AdmissionResponse{Allowed: true}
 	}
 
-	// Add tracking metadata to signify this workload was optimized by the platform
+	// Added tracking metadata to signify this workload was optimized by the platform
 	patches = append(patches, PatchOperation{
 		Op:    "add",
 		Path:  "/metadata/labels/kube-auto-sizer~1optimized",

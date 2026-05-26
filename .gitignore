@@ -6,3 +6,5 @@ certs/
 
 # Development test binaries & configurations
 test-pod.yaml
+
+/certs
